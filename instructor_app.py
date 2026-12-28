@@ -74,11 +74,11 @@ def chart(df, reveal, mode):
                 error_x=dict(type='data',symmetric=False,array=(ordered.high-ordered['mean']).tolist(),arrayminus=(ordered['mean']-ordered.low).tolist(),thickness=2,width=0),name='95% intervals'))
     if reveal:
         fig.add_vline(x=MU,line_width=2,line_color='#222222',annotation_text=f'True mean = {MU:.2f}')
-    fig.update_layout(height=max(360, 65+28*len(df)),xaxis_title='Transaction value ($)',yaxis_title='Student ID',margin=dict(l=30,r=30,t=30,b=40))
+    fig.update_layout(height=max(360, 65+28*len(df)),xaxis_title='Willingness to pay ($)',yaxis_title='Customer ID',margin=dict(l=30,r=30,t=30,b=40))
     return fig
 
-st.title('BAN 840 | Confidence Interval Lab')
-st.caption('Instructor-led demonstration | Synthetic population of 10,000 transactions | Student samples of 50')
+st.title('BAN 840 | Inference Lab')
+st.caption('Instructor-led demonstration | Synthetic population of 10,000 responses | Student samples of 50')
 
 with st.expander('Student calculation reminder'):
     st.latex(r'\bar{x}\ \pm\ t_{0.975,49}\frac{s}{\sqrt{50}}')
