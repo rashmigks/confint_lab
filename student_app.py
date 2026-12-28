@@ -3,15 +3,14 @@ import pandas as pd
 import numpy as np
 
 st.set_page_config(
-    page_title="BAN 840 Confidence Intervals Lab",
+    page_title="BAN 840 Inference Lab",
     layout="centered"
 )
 
-st.title("BAN 840 | Confidence Intervals Lab")
+st.title("BAN 840 | Inference Lab")
 
 st.write(
-    "Generate a random sample of 50 transactions "
-    "from a population of 10,000."
+    "Generate a random sample of 50 responses."
 )
 
 @st.cache_data
@@ -23,7 +22,7 @@ population = load_population()
 st.metric("Population Size", len(population))
 
 st.write(
-    "Each sample contains 50 unique transactions "
+    "Each sample contains 50 unique responses "
     "selected without replacement."
 )
 
