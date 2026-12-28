@@ -79,7 +79,6 @@ def chart(df, reveal, mode):
 
 st.title('BAN 840 | Confidence Interval Lab')
 st.caption('Instructor-led demonstration | Synthetic population of 10,000 transactions | Student samples of 50')
-st.write('Collect sample means and 95% confidence intervals from students using any method, then paste them below. No Google account, API credentials, or database is needed.')
 
 with st.expander('Student calculation reminder'):
     st.latex(r'\bar{x}\ \pm\ t_{0.975,49}\frac{s}{\sqrt{50}}')
@@ -102,7 +101,6 @@ if not df.empty:
     st.download_button('Download these results as CSV',df.to_csv(index=False).encode(),'BAN840_class_results.csv','text/csv')
 
 st.subheader('2. Extend the experiment')
-st.write('After discussing the student intervals, generate 50 additional independent simple random samples of 50 transactions each. Each uses the same two-sided 95% t interval as the class exercise.')
 a, b = st.columns(2)
 if a.button('Simulate 50 more samples', type='primary'):
     generated = []
@@ -131,6 +129,5 @@ if reveal:
     c1.metric('True population mean',f'${MU:.2f}')
     c2.metric('Intervals covering the true mean',f'{hits}/{len(combined)} ({hits/len(combined):.1%})' if len(combined) else 'No intervals yet')
     st.info('95% confidence describes long-run coverage under the method assumptions. It does not guarantee 95% coverage among a small number of students.')
-else:
-    st.info('The population mean remains hidden. Reveal it after discussing sampling variability and interval width.')
+    
 st.caption('Simulated samples are held in Streamlit session memory and can be regenerated with the button. Results live in the pasted text during this session. Download a CSV before closing or refreshing the page; paste the saved CSV later to restore them. Imported intervals are not verified against the original samples.')
