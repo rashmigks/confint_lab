@@ -1,4 +1,4 @@
-"""BAN 840 confidence interval classroom demonstration. No external services required."""
+"""BAN 840 classroom demonstration for the Inference lab. No external services required."""
 import io
 import csv
 import numpy as np
@@ -7,7 +7,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from scipy.stats import t
 
-st.set_page_config(page_title='BAN 840 | Confidence Interval Lab', layout='wide')
+st.set_page_config(page_title='BAN 840 | Inference Lab', layout='wide')
 N = 10000
 SAMPLE_N = 50
 POP = np.round(np.random.default_rng(8402027).gamma(9.0, 8.0, N), 2)
