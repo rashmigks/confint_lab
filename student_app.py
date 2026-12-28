@@ -19,8 +19,6 @@ def load_population():
 
 population = load_population()
 
-st.metric("Population Size", len(population))
-
 st.write(
     "Each sample contains 50 unique responses "
     "selected without replacement."
