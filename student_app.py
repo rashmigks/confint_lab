@@ -53,8 +53,3 @@ if st.session_state.sample is not None:
         file_name="BAN840_random_sample.csv",
         mime="text/csv"
     )
-
-    st.info(
-        "Use your sample to calculate the sample mean, "
-        "standard deviation, and 95% confidence interval."
-    )
