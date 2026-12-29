@@ -23,7 +23,7 @@ if 'sim_counter' not in st.session_state:
 
 def parse(text):
     if not text.strip():
-        return pd.DataFrame(columns=COLS)
+        return pd.DataFrame(columns=COLS), 0
     if len(text) > 100000:
         raise ValueError('Paste at most 100,000 characters.')
     lines = text.strip().splitlines()
@@ -42,6 +42,7 @@ def parse(text):
     if not data:
         raise ValueError('No student observations were found.')
     out=[]
+    incomplete=0
     for i,row in enumerate(data, start=2 if is_header else 1):
         if len(row)!=4:
             raise ValueError(f'Row {i} must have exactly four columns.')
@@ -49,6 +50,9 @@ def parse(text):
         sid=r['student_id']
         if not sid or len(sid)>60 or sid[0] in '=+-@':
             raise ValueError(f'Row {i} has an invalid student ID.')
+        if any(not r[k] for k in ('mean','low','high')):
+            incomplete+=1
+            continue
         try:
             mean,lo,hi=[float(r[k].replace('$','')) for k in ('mean','low','high')]
         except ValueError:
@@ -59,7 +63,7 @@ def parse(text):
     df=pd.DataFrame(out,columns=COLS)
     if df.student_id.duplicated().any():
         raise ValueError('Each student ID must be unique.')
-    return df
+    return df, incomplete
 
 
 def chart(df, reveal, mode):
@@ -91,10 +95,13 @@ with st.expander('Example of the expected format'):
     st.code(example,language='text')
 text=st.text_area('Paste student results (Excel tab-separated or CSV)',height=190,placeholder=example)
 try:
-    df=parse(text)
+    df,incomplete=parse(text)
 except ValueError as err:
     st.error(str(err))
     df=pd.DataFrame(columns=COLS)
+    incomplete=0
+if incomplete:
+    st.info(f'{incomplete} incomplete student submission(s) are skipped until all values are entered.')
 if not df.empty:
     st.success(f'{len(df)} student results ready to plot.')
     st.dataframe(df,hide_index=True,use_container_width=True)
